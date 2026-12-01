@@ -18,7 +18,7 @@ Demonstrates **class-imbalance handling** (Random Under/Over-Sampling) and
 bank-churn-model/
 ├── data/
 │   └── Bank_Churn_Modelling.csv   # raw dataset
-├── outputs/                        # plots generated at runtime (git-ignored)
+├── outputs/                        # plots regenerated on each run (tracked) 
 ├── screenshots/                    # README images (terminal output + plots)
 ├── src/
 │   ├── __init__.py
@@ -75,7 +75,7 @@ pip install -r requirements.txt
 ### 4 — Run the pipeline
 
 ```bash
-# Full pipeline (includes GridSearchCV – takes ~5–15 min)
+# Full pipeline (includes GridSearchCV – takes ~1 min on an Apple M1)
 python main.py
 
 # Quick smoke-test (skips GridSearchCV)
@@ -100,7 +100,7 @@ python main.py --skip-grid
 
 ## Outputs
 
-All plots are saved to `outputs/` (git-ignored):
+All plots are saved to `outputs/` (tracked in git; each run overwrites them):
 
 | File | Description |
 |------|-------------|
