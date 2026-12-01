@@ -18,7 +18,8 @@ Demonstrates **class-imbalance handling** (Random Under/Over-Sampling) and
 bank-churn-model/
 ├── data/
 │   └── Bank_Churn_Modelling.csv   # raw dataset
-├── outputs/                        # plots generated at runtime (git-ignored)
+├── outputs/                        # plots regenerated on each run (tracked) 
+├── screenshots/                    # README images (terminal output + plots)
 ├── src/
 │   ├── __init__.py
 │   ├── preprocess.py               # load, encode, feature-engineer
@@ -74,7 +75,7 @@ pip install -r requirements.txt
 ### 4 — Run the pipeline
 
 ```bash
-# Full pipeline (includes GridSearchCV – takes ~5–15 min)
+# Full pipeline (includes GridSearchCV – takes ~1 min on an Apple M1)
 python main.py
 
 # Quick smoke-test (skips GridSearchCV)
@@ -99,7 +100,7 @@ python main.py --skip-grid
 
 ## Outputs
 
-All plots are saved to `outputs/` (git-ignored):
+All plots are saved to `outputs/` (tracked in git; each run overwrites them):
 
 | File | Description |
 |------|-------------|
@@ -143,31 +144,36 @@ All plots are saved to `outputs/` (git-ignored):
 
 ## Screenshots
 
-<img width="1302" height="949" alt="Screenshot 2026-06-03 at 2 05 22 PM" src="https://github.com/user-attachments/assets/ec9ee76b-e621-4d89-85a1-962391cd294c" />
+All images live in [`screenshots/`](screenshots/) and are tracked in git, so the README never depends on externally hosted images. They come from a full run of `python main.py`.
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1283" height="953" alt="Screenshot 2026-06-03 at 2 11 14 PM" src="https://github.com/user-attachments/assets/d5002b61-1e27-449f-8cb1-57c4ab52cfd3" />
+### Terminal output
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="753" height="553" alt="Screenshot 2026-06-03 at 2 12 36 PM" src="https://github.com/user-attachments/assets/5b52ac2c-aff9-4f6b-a296-ec0417f7199a" />
+**Steps 1–3: preprocess, sampling, split & scale**
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1081" height="381" alt="Screenshot 2026-06-03 at 2 12 47 PM" src="https://github.com/user-attachments/assets/eaf851d5-4fa8-4c0d-8c16-1c0788360d4a" />
+![Steps 1-3 terminal output](screenshots/terminal_01_preprocess_sampling_split.png)
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="712" height="556" alt="Screenshot 2026-06-03 at 2 13 02 PM" src="https://github.com/user-attachments/assets/49a9da06-ec04-48ea-9adf-93f2ea940d18" />
+**Step 4: baseline SVM**
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="712" height="559" alt="Screenshot 2026-06-03 at 2 13 20 PM" src="https://github.com/user-attachments/assets/4e3ff90f-ac9f-440a-9172-ff9eda776b53" />
+![Step 4 terminal output](screenshots/terminal_02_baseline_svm.png)
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="708" height="557" alt="Screenshot 2026-06-03 at 2 13 32 PM" src="https://github.com/user-attachments/assets/a5621329-cddb-4061-a735-acc7dd31d7b5" />
+**Step 5: GridSearchCV**
+
+![Step 5 terminal output](screenshots/terminal_03_gridsearch_svm.png)
+
+### Data plots
+
+| Churn distribution | Zero Balance feature |
+|---|---|
+| ![Churn distribution](screenshots/churn_distribution.png) | ![Zero Balance histogram](screenshots/zero_balance_histogram.png) |
+
+![Class distribution after sampling](screenshots/class_distribution.png)
+
+### Confusion matrices
+
+| | Original | RUS | ROS |
+|---|---|---|---|
+| **Baseline** | ![](screenshots/confusion_matrix_Baseline_Original.png) | ![](screenshots/confusion_matrix_Baseline_RUS.png) | ![](screenshots/confusion_matrix_Baseline_ROS.png) |
+| **GridSearch** | ![](screenshots/confusion_matrix_GridSearch_Original.png) | ![](screenshots/confusion_matrix_GridSearch_RUS.png) | ![](screenshots/confusion_matrix_GridSearch_ROS.png) |
 
 
 ## Author
